@@ -1,0 +1,45 @@
+@page
+@model CRMProject.Pages.Customers.IndexModel
+@{
+    ViewData["Title"] = "Customer list";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model.listCustomers)
+            {
+                <tr>
+                    <td>@customer.Id</td>
+                    <td>@customer.Name</td>
+                    <td>@customer.Email</td>
+                    <td>@customer.Phone</td>
+                    <td>
+    <a asp-page="/Customers/Edit"
+       asp-route-id="@customer.Id"
+       class="btn btn-primary btn-sm">
+        Edit
+    </a>
+
+    <a asp-page="/Customers/Delete"
+       asp-route-id="@customer.Id"
+       class="btn btn-danger btn-sm">
+        Delete
+    </a>
+</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
